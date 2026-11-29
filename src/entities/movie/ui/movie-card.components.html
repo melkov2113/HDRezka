@@ -1,0 +1,23 @@
+<article class="movie-card">
+  <a class="poster-wrap" [routerLink]="['/movie', movie.id]">
+    <img
+      [src]="movie.poster"
+      [alt]="movie.title"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <span class="rating">★ {{ movie.rating }}</span>
+    <span class="quality">{{ movie.quality }}</span>
+    <span class="poster-overlay">Подробнее</span>
+  </a>
+  <div class="card-info">
+    <div class="card-title-row">
+      <a class="movie-title" [routerLink]="['/movie', movie.id]">
+        {{ movie.title }}
+      </a>
+    </div>
+    <div class="meta">
+      {{ movie.year }} · {{ movie.type }} · {{ movie.genre[0] }}
+    </div>
+  </div>
+</article>

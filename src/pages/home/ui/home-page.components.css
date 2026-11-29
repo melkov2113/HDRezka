@@ -1,0 +1,81 @@
+.hero {
+  position: relative;
+  min-height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 24px;
+  background: #202632;
+}
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #101319 2%, #101319e8 38%, #10131930 100%),
+    linear-gradient(0deg, #10131980, transparent 50%),
+    url("https://image.tmdb.org/t/p/w1280/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg")
+      center 42% / cover;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 62px 55px;
+  max-width: 570px;
+}
+.hero-label {
+  color: #e8b13e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: 43px;
+  line-height: 1.12;
+  margin: 17px 0;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+h1 em {
+  color: #e8b13e;
+  font-style: normal;
+}
+.hero p {
+  color: #c2c7d0;
+  line-height: 1.65;
+  font-size: 14px;
+  max-width: 420px;
+  margin: 0 0 24px;
+}
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #e8b13e;
+  color: #171a20;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+}
+.hero-button span {
+  font-size: 19px;
+}
+.hero-caption {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  color: #ffffffa8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+@media (max-width: 600px) {
+  .hero {
+    min-height: 350px;
+  }
+  .hero-content {
+    padding: 48px 24px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+}

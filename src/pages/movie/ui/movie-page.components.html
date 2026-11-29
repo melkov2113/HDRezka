@@ -1,0 +1,49 @@
+@if (movie(); as item) {
+<a routerLink="/" class="back">← Назад к каталогу</a>
+<section class="details">
+  <div
+    class="backdrop"
+    [style.background-image]="
+            'linear-gradient(90deg,#111318 0%,#111318e8 42%,#11131855 100%),url(' +
+            item.backdrop +
+            ')'
+          "
+  ></div>
+  <div class="details-content">
+    <img class="poster" [src]="item.poster" [alt]="item.title" />
+    <div class="info">
+      <span class="type">{{ item.type }} · {{ item.quality }}</span>
+      <h1>{{ item.title }}</h1>
+      <p class="original">{{ item.originalTitle }} · {{ item.year }}</p>
+      <div class="rating">
+        ★ {{ item.rating }} <span>Рейтинг каталога</span>
+      </div>
+      <p class="description">{{ item.description }}</p>
+      <div class="facts">
+        <span><b>Страна:</b> {{ item.country }}</span>
+        <span><b>Жанр:</b> {{ item.genre.join(", ") }}</span>
+        <span><b>Продолжительность:</b> {{ item.duration }}</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="watch" (click)="showPlayer = !showPlayer">
+          ▶ Смотреть {{ item.type.toLowerCase() }}
+        </button>
+        <app-favorite-button [movieId]="item.id" />
+      </div>
+    </div>
+  </div>
+</section>
+@if (showPlayer) {
+<section class="player">
+  <div class="player-screen">
+    <div class="play-icon">▶</div>
+    <h3>Демо-плеер</h3>
+    <p>Просмотр недоступен</p>
+  </div>
+</section>
+} } @else {
+<div class="not-found">
+  <h2>Материал не найден</h2>
+  <a routerLink="/">Вернуться на главную</a>
+</div>
+}

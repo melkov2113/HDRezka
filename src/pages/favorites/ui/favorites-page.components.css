@@ -1,0 +1,59 @@
+.favorites {
+  padding: 35px 0 70px;
+}
+.eyebrow {
+  color: #e8b13e;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+.heading > p:last-child {
+  color: #9298a4;
+  font-size: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px 17px;
+  margin-top: 28px;
+}
+.empty {
+  text-align: center;
+  padding: 80px 15px;
+  color: #9ba1ad;
+}
+.empty div {
+  font-size: 55px;
+  color: #e8b13e;
+}
+.empty h2 {
+  color: #fff;
+}
+.empty p {
+  font-size: 13px;
+}
+.empty a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #e8b13e;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

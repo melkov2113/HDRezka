@@ -1,0 +1,23 @@
+<section class="favorites">
+  <div class="heading">
+    <p class="eyebrow">ВАША КОЛЛЕКЦИЯ</p>
+    <h1>Избранное</h1>
+  </div>
+  @if (movies().length) {
+  <div class="grid">
+    @for (movie of movies(); track movie.id) {
+    <div class="movie-card-wrapper">
+      <app-movie-card [movie]="movie" />
+      <app-favorite-button [movieId]="movie.id" />
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="empty">
+    <div>♡</div>
+    <h2>Пока здесь пусто</h2>
+    <p>Нажмите на сердечко в карточке фильма, чтобы сохранить его.</p>
+    <a routerLink="/">Перейти в каталог</a>
+  </div>
+  }
+</section>

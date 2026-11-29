@@ -1,0 +1,52 @@
+<section class="catalog">
+  <div class="catalog-head">
+    <div>
+      <p class="eyebrow">КОЛЛЕКЦИЯ HDREZKA</p>
+      <h2>{{ heading }}</h2>
+    </div>
+    <span class="count">{{ filteredMovies.length }} материалов</span>
+  </div>
+  <div class="filters">
+    <label class="search">
+      <span>⌕</span>
+      <input
+        [(ngModel)]="query"
+        placeholder="Название фильма или жанр..."
+        aria-label="Поиск"
+      />
+    </label>
+    <select [(ngModel)]="selectedGenre" aria-label="Жанр">
+      <option value="">Все жанры</option>
+      @for (genre of movieService.genres; track genre) {
+        <option [value]="genre">{{ genre }}</option>
+      }
+    </select>
+    <select [(ngModel)]="selectedType" aria-label="Тип">
+      <option value="">Все типы</option>
+      <option value="Фильм">Фильмы</option>
+      <option value="Сериал">Сериалы</option>
+    </select>
+    <select [(ngModel)]="sort" aria-label="Сортировка">
+      <option value="popular">По рейтингу</option>
+      <option value="newest">Сначала новые</option>
+      <option value="az">По названию</option>
+    </select>
+  </div>
+  @if (filteredMovies.length) {
+    <div class="movie-grid">
+      @for (movie of filteredMovies; track movie.id) {
+        <div class="movie-card-wrapper">
+          <app-movie-card [movie]="movie" />
+          <app-favorite-button [movieId]="movie.id" />
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <span>⌕</span>
+      <h3>Ничего не найдено</h3>
+      <p>Попробуйте изменить поисковый запрос или фильтры.</p>
+      <button (click)="reset()">Сбросить фильтры</button>
+    </div>
+  }
+</section>

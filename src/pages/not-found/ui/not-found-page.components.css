@@ -1,0 +1,26 @@
+.not-found {
+  text-align: center;
+  padding: 100px 15px 130px;
+}
+.not-found div {
+  font-size: 100px;
+  font-weight: 900;
+  color: #e8b13e;
+  line-height: 1;
+}
+.not-found h1 {
+  font-size: 28px;
+}
+.not-found p {
+  color: #9ba1ad;
+}
+.not-found a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 18px;
+  background: #e8b13e;
+  color: #171a20;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 800;
+}
