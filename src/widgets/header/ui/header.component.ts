@@ -9,23 +9,26 @@ import { FavoritesService } from "../../../features/favorites/model/favorites.se
   template: `
     <header class="header">
       <div class="header-inner">
-        <a routerLink="/" class="logo"
-          ><span class="logo-mark">▶</span> HD<span>REZKA</span></a
-        >
+        <a routerLink="/" class="logo">
+          <span class="logo-mark">▶</span> HD<span>REZKA</span>
+        </a>
         <nav [class.open]="menuOpen()">
           <a
             routerLink="/"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
             (click)="menuOpen.set(false)"
-            >Главная</a
           >
+            Главная
+          </a>
           <a
             routerLink="/favorites"
             routerLinkActive="active"
             (click)="menuOpen.set(false)"
-            >Избранное <span class="fav-count">{{ favorites.count() }}</span></a
           >
+            Избранное
+            <span class="fav-count">{{ favorites.count() }}</span>
+          </a>
         </nav>
         <button
           class="menu-toggle"

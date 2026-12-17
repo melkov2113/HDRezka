@@ -8,7 +8,7 @@ export const routes: Routes = [
   {
     path: "",
     component: HomePageComponent,
-    title: "HDRezka — главная",
+    title: "HDRezka - главная",
   },
   {
     path: "movie/:id",
@@ -17,7 +17,7 @@ export const routes: Routes = [
   {
     path: "favorites",
     component: FavoritesPageComponent,
-    title: "Избранное — HDRezka",
+    title: "Избранное - HDRezka",
   },
   {
     path: "**",
